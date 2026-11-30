@@ -1,0 +1,94 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Complaints | CampusFix{% endblock %}
+
+{% block content %}
+
+<div class="form-panel">
+
+    <span class="eyebrow">Student Portal</span>
+
+    <h1>My Complaints</h1>
+
+    <p>
+        Welcome, <b>{{ session.get("full_name") }}</b>.
+        Here you can track all complaints reported by your account.
+    </p>
+
+    <p class="muted">
+        Student ID: {{ session.get("account_id") }}
+    </p>
+
+</div>
+
+<h2 class="section-title">
+    Your Submitted Complaints
+</h2>
+
+{% if complaints %}
+
+    <div class="cards">
+
+        {% for c in complaints %}
+
+            <article class="panel">
+
+                <div class="card-top">
+
+                    <span class="eyebrow">
+                        Complaint #{{ c.complaint_id }}
+                    </span>
+
+                    <span class="status">
+                        {{ c.status }}
+                    </span>
+
+                </div>
+
+                <h3>{{ c.category }}</h3>
+
+                <p>
+                    <b>Location:</b>
+                    {{ c.location }}
+                </p>
+
+                <p>{{ c.description }}</p>
+
+                <p class="muted">
+                    Severity: {{ c.severity }}/5
+                </p>
+
+                <p class="muted">
+                    Submitted: {{ c.created_at }}
+                </p>
+
+                {% if c.image_path %}
+
+                    <img
+                        class="evidence"
+                        src="{{ url_for('static', filename=c.image_path) }}"
+                        alt="Complaint photograph"
+                    >
+
+                {% endif %}
+
+            </article>
+
+        {% endfor %}
+
+    </div>
+
+{% else %}
+
+    <p class="notice">
+        You haven't reported any complaints yet.
+    </p>
+
+    <a href="{{ url_for('submit_complaint') }}" class="button">
+        Submit a Complaint
+    </a>
+
+{% endif %}
+
+{% endblock %}

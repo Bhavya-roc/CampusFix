@@ -1,0 +1,256 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | CampusFix{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-heading">
+
+    <div>
+        <span class="eyebrow">Administrator Portal</span>
+        <h1>Complaint Dashboard</h1>
+        <p class="muted">Monitor and manage campus complaints.</p>
+    </div>
+
+    <a href="/admin/logout" class="button secondary">
+        Logout
+    </a>
+
+</div>
+
+<section class="stats">
+
+    <div class="stat">
+        <span>Total Complaints</span>
+        <strong>{{ stats.total }}</strong>
+    </div>
+
+    <div class="stat">
+        <span>Pending</span>
+        <strong>{{ stats.pending }}</strong>
+    </div>
+
+    <div class="stat">
+        <span>In Progress</span>
+        <strong>{{ stats.progress }}</strong>
+    </div>
+
+    <div class="stat">
+        <span>Resolved</span>
+        <strong>{{ stats.resolved }}</strong>
+    </div>
+
+</section>
+
+<!-- Student Support -->
+
+<div class="support-dashboard-link">
+
+    <div>
+        <h3>Student Support</h3>
+        <p class="muted">
+            View student enquiries and respond to support messages.
+        </p>
+    </div>
+
+    <a href="{{ url_for('admin_support_page') }}" class="button">
+        Open Support Inbox →
+    </a>
+
+</div>
+
+<h2 class="section-title">All Complaints</h2>
+
+<div class="table-wrap">
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Category / Location</th>
+                <th>Description</th>
+                <th>Severity</th>
+                <th>Affected Students</th>
+                <th>Priority</th>
+                <th>Evidence</th>
+                <th>Status</th>
+                <th>Update</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for complaint in complaints %}
+
+            <tr>
+
+                <td>#{{ complaint.complaint_id }}</td>
+
+                <td>
+                    <strong>{{ complaint.category }}</strong>
+                    <br>
+                    <small>{{ complaint.location }}</small>
+                </td>
+
+                <td>{{ complaint.description }}</td>
+
+                <td>{{ complaint.severity }}/5</td>
+
+                <td>{{ complaint.affected_people }}</td>
+
+                <td>
+                    <strong>{{ complaint.priority_score }}</strong>
+                </td>
+          
+                <td>
+
+                    {% if complaint.evidence %}
+
+                        {% for item in complaint.evidence %}
+
+                            {% if item.file_type == 'image' %}
+
+                                <a
+                                    href="{{ url_for('static', filename=item.file_path) }}"
+                                    target="_blank"
+                                >
+                                    <img
+                                        src="{{ url_for('static', filename=item.file_path) }}"
+                                        class="evidence"
+                                        alt="Complaint photograph"
+                                        style="width:110px; height:85px; object-fit:cover;"
+                                    >
+                                </a>
+
+                            {% elif item.file_type == 'video' %}
+
+                                <video
+                                    controls
+                                    preload="metadata"
+                                    style="width:180px; max-height:120px; display:block; margin-bottom:10px;"
+                                >
+                                    <source src="{{ url_for('static', filename=item.file_path) }}">
+                                    Your browser does not support video playback.
+                                </video>
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                        {% if complaint.status == 'Resolved' %}
+
+                            <form
+                                method="POST"
+                                action="{{ url_for('clear_evidence', complaint_id=complaint.complaint_id) }}"
+                                onsubmit="return confirm('Permanently delete ALL photos and videos attached to complaint #{{ complaint.complaint_id }}? The complaint record will be preserved.');"
+                                style="margin-top:12px;"
+                            >
+
+                                <button
+                                    type="submit"
+                                    style="background:#dc3545; color:white; border:0; padding:8px 12px; border-radius:6px; cursor:pointer;"
+                                >
+                                    Clear Evidence
+                                </button>
+
+                            </form>
+
+                        {% else %}
+
+                            <span class="muted">
+                                Evidence retained until resolved
+                            </span>
+
+                        {% endif %}
+
+                    {% else %}
+
+                        <span class="muted">No evidence</span>
+
+                    {% endif %}
+
+                </td>
+
+
+                <td>
+                    <span class="status">
+                        {{ complaint.status }}
+                    </span>
+                </td>
+
+                <td>
+
+                    <form
+                        class="inline-form"
+                        method="POST"
+                        action="{{ url_for('update_status', complaint_id=complaint.complaint_id) }}"
+                    >
+
+                        <select name="status">
+
+                            <option value="Pending"
+                                {% if complaint.status == 'Pending' %}selected{% endif %}>
+                                Pending
+                            </option>
+
+                            <option value="In Progress"
+                                {% if complaint.status == 'In Progress' %}selected{% endif %}>
+                                In Progress
+                            </option>
+
+                            <option value="Resolved"
+                                {% if complaint.status == 'Resolved' %}selected{% endif %}>
+                                Resolved
+                            </option>
+
+                        </select>
+
+                        <button class="small-button" type="submit">
+                            Save
+                        </button>
+
+                    </form>
+
+                </td>
+
+                <td>
+
+                    <form
+                        method="POST"
+                        action="{{ url_for('delete_complaint', complaint_id=complaint.complaint_id) }}"
+                        onsubmit="return confirm('Are you sure you want to permanently delete complaint #{{ complaint.complaint_id }}? This action cannot be undone.');"
+                    >
+
+                        <button
+                            type="submit"
+                            style="background:#dc3545; color:white; border:0; padding:8px 12px; border-radius:6px; cursor:pointer;"
+                        >
+                            Delete
+                        </button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="10">
+                    No complaints have been submitted yet.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

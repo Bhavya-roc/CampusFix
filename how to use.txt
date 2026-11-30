@@ -1,0 +1,13 @@
+this app works only on VS code
+
+
+if opening on a new computer, ensure you have a local MySQL server set up
+
+once that is done, make sure to go to the .env file and enter your root password.
+
+
+you must also require to generate your own flask key which can be done by pasting the following command in the terminal 
+
+python -c "import secrets; print(secrets.token_hex(32))"
+
+once this has been run, please copy the code received and enter it in the env file as well

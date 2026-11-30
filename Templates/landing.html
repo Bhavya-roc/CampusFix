@@ -1,0 +1,473 @@
+
+{% extends "base.html" %}
+
+{% block title %}CampusFix | A Better Campus Starts Here{% endblock %}
+
+{% block content %}
+
+<style>
+    .landing {
+        color: #172033;
+    }
+
+    .landing-hero {
+        padding: 85px 35px;
+        border-radius: 22px;
+        background: linear-gradient(125deg, #101d3c, #1e3a75 65%, #315efb);
+        color: white;
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 65px;
+    }
+
+    .landing-hero::after {
+        content: "";
+        position: absolute;
+        width: 350px;
+        height: 350px;
+        border: 1px solid rgba(255,255,255,0.13);
+        border-radius: 50%;
+        right: -90px;
+        top: -110px;
+        box-shadow: 0 0 0 35px rgba(255,255,255,0.04),
+                    0 0 0 75px rgba(255,255,255,0.03);
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 650px;
+    }
+
+    .hero-label {
+        display: inline-block;
+        padding: 8px 14px;
+        border-radius: 30px;
+        background: rgba(255,255,255,0.13);
+        font-size: 13px;
+        margin-bottom: 24px;
+        letter-spacing: 0.5px;
+    }
+
+    .landing-hero h1 {
+        font-size: clamp(38px, 6vw, 65px);
+        line-height: 1.1;
+        margin: 0 0 22px;
+        color: white;
+        letter-spacing: -2px;
+    }
+
+    .landing-hero h1 span {
+        color: #91b4ff;
+    }
+
+    .landing-hero p {
+        color: #d4def5;
+        font-size: 17px;
+        line-height: 1.8;
+        max-width: 570px;
+    }
+
+    .hero-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 30px;
+    }
+
+    .landing-button {
+        display: inline-block;
+        text-decoration: none;
+        padding: 14px 23px;
+        border-radius: 9px;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+    .landing-button.primary {
+        background: white;
+        color: #2148b8;
+    }
+
+    .landing-button.secondary {
+        border: 1px solid rgba(255,255,255,0.45);
+        color: white;
+    }
+
+    .landing-button:hover {
+        transform: translateY(-3px);
+    }
+
+    .landing-section {
+        margin-bottom: 70px;
+    }
+
+    .landing-heading {
+        text-align: center;
+        max-width: 650px;
+        margin: 0 auto 35px;
+    }
+
+    .landing-heading .eyebrow {
+        color: #315efb;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+    }
+
+    .landing-heading h2 {
+        font-size: 32px;
+        margin: 12px 0;
+        color: #172033;
+    }
+
+    .landing-heading p {
+        color: #64748b;
+        line-height: 1.7;
+    }
+
+    .landing-features {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    .landing-feature {
+        padding: 27px;
+        border: 1px solid #e5eaf2;
+        border-radius: 15px;
+        background: white;
+        transition: 0.2s;
+    }
+
+    .landing-feature:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(20,40,80,0.08);
+    }
+
+    .feature-icon {
+        width: 48px;
+        height: 48px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        background: #edf2ff;
+        font-size: 23px;
+        margin-bottom: 20px;
+    }
+
+    .landing-feature h3 {
+        margin: 0 0 10px;
+        color: #172033;
+    }
+
+    .landing-feature p {
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    .landing-steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+    }
+
+    .landing-step {
+        text-align: center;
+        padding: 25px;
+    }
+
+    .step-number {
+        width: 46px;
+        height: 46px;
+        display: grid;
+        place-items: center;
+        margin: 0 auto 18px;
+        border-radius: 50%;
+        background: #315efb;
+        color: white;
+        font-size: 19px;
+        font-weight: bold;
+    }
+
+    .landing-step h3 {
+        color: #172033;
+    }
+
+    .landing-step p {
+        color: #64748b;
+        line-height: 1.7;
+        font-size: 14px;
+    }
+
+    .landing-cta {
+        text-align: center;
+        padding: 55px 25px;
+        border-radius: 20px;
+        background: #f0f4ff;
+        margin-bottom: 35px;
+    }
+
+    .landing-cta h2 {
+        font-size: 32px;
+        color: #172033;
+        margin: 0 0 12px;
+    }
+
+    .landing-cta p {
+        color: #64748b;
+        line-height: 1.7;
+        margin-bottom: 25px;
+    }
+
+    .landing-cta .landing-button.primary {
+        background: #315efb;
+        color: white;
+    }
+
+    @media (max-width: 750px) {
+        .landing-hero {
+            padding: 55px 25px;
+        }
+
+        .landing-features,
+        .landing-steps {
+            grid-template-columns: 1fr;
+        }
+
+        .landing-heading h2,
+        .landing-cta h2 {
+            font-size: 27px;
+        }
+    }
+</style>
+
+<div class="landing">
+
+    <!-- HERO SECTION -->
+
+    <section class="landing-hero">
+
+        <div class="hero-content">
+
+            <span class="hero-label">
+                YOUR CAMPUS. YOUR VOICE. YOUR IMPACT.
+            </span>
+
+            <h1>
+                A better campus
+                starts with <span>you.</span>
+            </h1>
+
+            <p>
+                From broken classroom equipment to Wi-Fi issues
+                and campus maintenance, CampusFix makes it easier
+                to report problems, track progress and help create
+                a better learning environment for everyone.
+            </p>
+
+            <div class="hero-buttons">
+
+                {% if session.get('role') == 'admin' %}
+
+                    <a href="{{ url_for('admin_dashboard') }}"
+                    class="landing-button primary">
+                        Dive In →
+                    </a>
+
+                {% elif session.get('role') == 'student' %}
+
+                    <a href="{{ url_for('student_dashboard') }}"
+                    class="landing-button primary">
+                        Dive In →
+                    </a>
+
+                {% else %}
+
+                    <a href="{{ url_for('login') }}"
+                    class="landing-button primary">
+                    Dive In →
+                    </a>
+
+                {% endif %}
+
+                {% if not session.get('role') %}
+
+                    <a href="{{ url_for('register') }}"
+                    class="landing-button secondary">
+                        Create an Account
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+
+    <section class="landing-section">
+
+        <div class="landing-heading">
+
+            <span class="eyebrow">WHY CAMPUSFIX?</span>
+
+            <h2>
+                Campus problems deserve better solutions.
+            </h2>
+
+            <p>
+                A centralised platform that connects students
+                with campus maintenance and administration.
+            </p>
+
+        </div>
+
+        <div class="landing-features">
+
+            <article class="landing-feature">
+
+                <div class="feature-icon">📢</div>
+
+                <h3>Easy Reporting</h3>
+
+                <p>
+                    Report campus issues through a simple
+                    digital form. Include descriptions,
+                    locations and supporting photographs
+                    or videos.
+                </p>
+
+            </article>
+
+
+            <article class="landing-feature">
+
+                <div class="feature-icon">📍</div>
+
+                <h3>Track Progress</h3>
+
+                <p>
+                    Keep track of your submitted complaints
+                    and see whether they are pending,
+                    being addressed or resolved.
+                </p>
+
+            </article>
+
+
+            <article class="landing-feature">
+
+                <div class="feature-icon">⚡</div>
+
+                <h3>Smart Prioritisation</h3>
+
+                <p>
+                    Our priority system considers severity,
+                    waiting time and the number of affected
+                    students to help highlight important issues.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+
+    <section class="landing-section">
+
+        <div class="landing-heading">
+
+            <span class="eyebrow">HOW IT WORKS</span>
+
+            <h2>
+                Three simple steps.
+            </h2>
+
+            <p>
+                Turning a campus problem into an actionable
+                maintenance request shouldn't be complicated.
+            </p>
+
+        </div>
+
+        <div class="landing-steps">
+
+            <article class="landing-step">
+
+                <div class="step-number">1</div>
+
+                <h3>Report an Issue</h3>
+
+                <p>
+                    Log in to your student account and
+                    describe the problem, its location
+                    and severity.
+                </p>
+
+            </article>
+
+
+            <article class="landing-step">
+
+                <div class="step-number">2</div>
+
+                <h3>We Track It</h3>
+
+                <p>
+                    Your complaint receives a unique
+                    reference number and is added to
+                    the campus issue database.
+                </p>
+
+            </article>
+
+
+            <article class="landing-step">
+
+                <div class="step-number">3</div>
+
+                <h3>Follow the Resolution</h3>
+
+                <p>
+                    Track status updates and see when
+                    your reported issue has been resolved.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+
+    <section class="landing-cta">
+
+        <h2>
+            Make your campus a better place.
+        </h2>
+
+        <p>
+            Every reported issue is an opportunity
+            to improve the campus experience.
+            Start making a difference today.
+        </p>
+
+    
+
+    </section>
+
+</div>
+
+{% endblock %}

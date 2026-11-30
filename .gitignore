@@ -1,0 +1,22 @@
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Python generated files
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+
+# Uploaded test evidence
+Static/uploads/*
+static/uploads/*
+
+# VS Code local settings
+.vscode/
+
+# Logs
+*.log

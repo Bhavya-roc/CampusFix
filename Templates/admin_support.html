@@ -1,0 +1,735 @@
+
+{% extends "base.html" %}
+
+{% block title %}Student Support | CampusFix{% endblock %}
+
+{% block content %}
+
+<style>
+    .support-page {
+        color: #172033;
+    }
+
+    .support-page-header {
+        margin-bottom: 25px;
+    }
+
+    .support-page-header h1 {
+        margin-bottom: 7px;
+    }
+
+    .support-page-header p {
+        color: #64748b;
+    }
+
+    .support-layout {
+        display: grid;
+        grid-template-columns: 320px minmax(0, 1fr);
+        height: 620px;
+        max-height: 75vh;
+        min-height: 420px;
+        background: white;
+        border: 1px solid #e5eaf2;
+        border-radius: 15px;
+        overflow: hidden;
+    }
+
+    .support-inbox-list {
+        border-right: 1px solid #e5eaf2;
+        overflow-y: auto;
+    }
+
+    .support-inbox-heading {
+        padding: 17px;
+        border-bottom: 1px solid #e5eaf2;
+        font-weight: 700;
+    }
+
+    .support-conversation {
+        width: 100%;
+        display: block;
+        text-align: left;
+        padding: 16px;
+        border: none;
+        border-bottom: 1px solid #edf0f5;
+        background: white;
+        cursor: pointer;
+    }
+
+    .support-conversation:hover,
+    .support-conversation.selected {
+        background: #f0f4ff;
+    }
+
+    .support-conversation strong {
+        display: block;
+        color: #172033;
+        margin-bottom: 5px;
+    }
+
+    .support-conversation small {
+        display: block;
+        color: #64748b;
+        margin-top: 5px;
+    }
+
+    .support-preview {
+        font-size: 12px;
+        color: #64748b;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    .support-unread {
+        display: inline-block;
+        background: #315efb;
+        color: white;
+        border-radius: 20px;
+        padding: 2px 8px;
+        font-size: 10px;
+        margin-top: 7px;
+    }
+
+    .support-chat-panel {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .support-chat-heading {
+        padding: 17px;
+        border-bottom: 1px solid #e5eaf2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .support-chat-heading h3 {
+        margin: 0 0 5px;
+    }
+
+    .support-chat-heading p {
+        margin: 0;
+        color: #64748b;
+        font-size: 12px;
+    }
+
+    .support-admin-messages {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        padding: 20px;
+        background: #f7f9fc;
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .support-admin-message {
+        max-width: 75%;
+        padding: 12px 15px;
+        border-radius: 12px;
+        font-size: 13px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .support-admin-message.student {
+        align-self: flex-start;
+        background: white;
+        border: 1px solid #e5eaf2;
+        color: #172033;
+    }
+
+    .support-admin-message.admin {
+        align-self: flex-end;
+        background: #315efb;
+        color: white;
+    }
+
+    .support-admin-message small {
+        display: block;
+        margin-top: 6px;
+        font-size: 10px;
+        opacity: 0.7;
+    }
+
+    .support-admin-form {
+        display: flex;
+        padding: 13px;
+        gap: 10px;
+        border-top: 1px solid #e5eaf2;
+    }
+
+    .support-admin-form input {
+        flex: 1;
+        min-width: 0;
+        padding: 12px;
+        border: 1px solid #dbe2ed;
+        border-radius: 8px;
+    }
+
+    .support-admin-form button,
+    .support-status-button {
+        background: #315efb;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 15px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .support-admin-form button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .support-status-button {
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .support-delete-button {
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    }
+
+    .support-delete-button:hover {
+    background: #b91c1c;
+    }
+
+    .support-empty-panel {
+        margin: auto;
+        padding: 25px;
+        text-align: center;
+        color: #64748b;
+    }
+
+    .support-admin-form[hidden],
+    .support-chat-heading[hidden] {
+        display: none;
+    }
+
+    @media (max-width: 700px) {
+        .support-layout {
+            grid-template-columns: 115px minmax(0, 1fr);
+            height: 70vh;
+        }
+
+        .support-conversation {
+            padding: 11px 8px;
+        }
+
+        .support-conversation strong {
+            font-size: 11px;
+            overflow-wrap: anywhere;
+        }
+
+        .support-preview {
+            font-size: 10px;
+        }
+
+        .support-chat-heading {
+            flex-wrap: wrap;
+            padding: 12px;
+        }
+
+        .support-admin-message {
+            max-width: 90%;
+        }
+    }
+</style>
+
+<div class="support-page">
+
+    <div class="support-page-header">
+        <span class="eyebrow">Administrator Portal</span>
+        <h1>Student Support</h1>
+        <p>View student enquiries and respond directly through CampusFix.</p>
+    </div>
+
+    <div class="support-layout">
+
+        <aside class="support-inbox-list">
+
+            <div class="support-inbox-heading">
+                Conversations
+            </div>
+
+            <div id="support-conversation-list">
+                <p class="support-empty-panel">Loading conversations...</p>
+            </div>
+
+        </aside>
+
+        <section class="support-chat-panel">
+
+            <header id="admin-chat-heading"
+                   class="support-chat-heading"
+                   hidden>
+
+                <div>
+                    <h3 id="admin-student-name">Student</h3>
+                    <p id="admin-student-id"></p>
+                </div>
+
+                <div style="display: flex; gap: 8px; align-items: center;">
+
+                    <button
+                        type="button"
+                        id="admin-status-button"
+                        class="support-status-button">
+                        Resolve
+                    </button>
+
+                    <button
+                        type="button"
+                        id="admin-delete-button"
+                        class="support-delete-button">
+                        Delete
+                    </button>
+
+                </div>
+
+            </header>
+
+            <div id="admin-support-messages"
+                 class="support-admin-messages">
+
+                <div class="support-empty-panel">
+                    Select a conversation to view its messages.
+                </div>
+
+            </div>
+
+            <form id="admin-support-form"
+                  class="support-admin-form"
+                  hidden>
+
+                <input
+                    type="text"
+                    id="admin-support-input"
+                    placeholder="Write a reply..."
+                    maxlength="2000"
+                    required
+                >
+
+                <button type="submit" id="admin-support-send">
+                    Reply
+                </button>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</div>
+
+<script>
+(function () {
+
+    const list = document.getElementById("support-conversation-list");
+    const messagesBox = document.getElementById("admin-support-messages");
+    const heading = document.getElementById("admin-chat-heading");
+    const studentName = document.getElementById("admin-student-name");
+    const studentId = document.getElementById("admin-student-id");
+    const statusButton = document.getElementById("admin-status-button");
+    const deleteButton = document.getElementById("admin-delete-button");
+    const form = document.getElementById("admin-support-form");
+    const input = document.getElementById("admin-support-input");
+    const sendButton = document.getElementById("admin-support-send");
+
+    let selectedId = null;
+    let selectedStatus = null;
+    let conversations = [];
+    let loadingMessages = false;
+
+    function timeText(value) {
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) return "";
+
+        return date.toLocaleString([], {
+            dateStyle: "short",
+            timeStyle: "short"
+        });
+    }
+
+    function addText(parent, tag, className, value) {
+
+        const element = document.createElement(tag);
+
+        if (className) element.className = className;
+
+        element.textContent = value || "";
+
+        parent.appendChild(element);
+
+        return element;
+    }
+
+    async function loadConversations() {
+
+        try {
+
+            const response = await fetch(
+                "{{ url_for('admin_support_conversations') }}"
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) throw new Error(data.error);
+
+            conversations = data.conversations;
+
+            list.replaceChildren();
+
+            if (!conversations.length) {
+                addText(
+                    list,
+                    "p",
+                    "support-empty-panel",
+                    "No support conversations yet."
+                );
+                return;
+            }
+
+            conversations.forEach(function (conversation) {
+
+                const button = document.createElement("button");
+
+                button.type = "button";
+                button.className = "support-conversation";
+
+                if (conversation.conversation_id === selectedId) {
+                    button.classList.add("selected");
+                }
+
+                addText(
+                    button,
+                    "strong",
+                    "",
+                    conversation.full_name + " · " + conversation.student_id
+                );
+
+                addText(
+                    button,
+                    "div",
+                    "support-preview",
+                    conversation.last_message || "No messages yet"
+                );
+
+                addText(
+                    button,
+                    "small",
+                    "",
+                    conversation.status + " · " + timeText(conversation.updated_at)
+                );
+
+                if (Number(conversation.unread_count) > 0) {
+                    addText(
+                        button,
+                        "span",
+                        "support-unread",
+                        conversation.unread_count + " unread"
+                    );
+                }
+
+                button.addEventListener("click", function () {
+                    openConversation(conversation.conversation_id);
+                });
+
+                list.appendChild(button);
+
+            });
+
+        } catch (error) {
+
+            list.textContent = error.message || "Could not load inbox.";
+
+        }
+
+    }
+
+    function renderMessages(messages) {
+
+        messagesBox.replaceChildren();
+
+        if (!messages.length) {
+            addText(
+                messagesBox,
+                "div",
+                "support-empty-panel",
+                "No messages in this conversation yet."
+            );
+            return;
+        }
+
+        messages.forEach(function (message) {
+
+            const bubble = document.createElement("div");
+
+            bubble.className =
+                "support-admin-message " +
+                (message.sender_role === "admin" ? "admin" : "student");
+
+            addText(bubble, "div", "", message.message);
+            addText(bubble, "small", "", timeText(message.created_at));
+
+            messagesBox.appendChild(bubble);
+
+        });
+
+        messagesBox.scrollTop = messagesBox.scrollHeight;
+
+    }
+
+    function updateConversationStatus(status) {
+
+        selectedStatus = status;
+
+        statusButton.textContent =
+            status === "Open" ? "Resolve Conversation" : "Reopen Conversation";
+
+        statusButton.classList.toggle("resolved", status === "Resolved");
+
+        form.hidden = status === "Resolved";
+        input.disabled = status === "Resolved";
+        sendButton.disabled = status === "Resolved";
+
+        if (status === "Resolved") {
+            addText(
+                messagesBox,
+                "div",
+                "support-empty-panel",
+                "This conversation is resolved. Reopen it to reply."
+            );
+        }
+
+    }
+
+    async function openConversation(id) {
+
+        selectedId = id;
+
+        const conversation = conversations.find(function (item) {
+            return item.conversation_id === id;
+        });
+
+        if (!conversation) return;
+
+        heading.hidden = false;
+
+        studentName.textContent = conversation.full_name;
+        studentId.textContent =
+            conversation.student_id + " · Conversation #" + id;
+
+        updateConversationStatus(conversation.status);
+
+        await loadConversationMessages();
+
+        await loadConversations();
+
+    }
+
+    async function loadConversationMessages() {
+
+        if (selectedId === null || loadingMessages) return;
+
+        loadingMessages = true;
+
+        try {
+
+            const response = await fetch(
+                "/admin/support/" + selectedId + "/messages"
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) throw new Error(data.error);
+
+            updateConversationStatus(data.conversation.status);
+            renderMessages(data.messages);
+
+        } catch (error) {
+
+            messagesBox.textContent =
+                error.message || "Could not load messages.";
+
+        } finally {
+
+            loadingMessages = false;
+
+        }
+
+    }
+
+    form.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const message = input.value.trim();
+
+        if (!message || selectedId === null || selectedStatus !== "Open") {
+            return;
+        }
+
+        sendButton.disabled = true;
+
+        try {
+
+            const response = await fetch(
+                "/admin/support/" + selectedId + "/messages",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ message: message })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) throw new Error(data.error);
+
+            input.value = "";
+
+            await loadConversationMessages();
+            await loadConversations();
+
+        } catch (error) {
+
+            alert(error.message || "Could not send reply.");
+
+        } finally {
+
+            sendButton.disabled = selectedStatus !== "Open";
+
+        }
+
+    });
+
+    statusButton.addEventListener("click", async function () {
+
+        if (selectedId === null) return;
+
+        const newStatus =
+            selectedStatus === "Open" ? "Resolved" : "Open";
+
+        try {
+
+            const response = await fetch(
+                "/admin/support/" + selectedId + "/status",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ status: newStatus })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) throw new Error(data.error);
+
+            updateConversationStatus(data.status);
+
+            await loadConversationMessages();
+            await loadConversations();
+
+        } catch (error) {
+
+            alert(error.message || "Could not update conversation.");
+
+        }
+
+    });
+
+    loadConversations();
+
+    // Delete an individual support conversation
+
+    deleteButton.addEventListener("click", async function () {
+
+        if (selectedId === null) return;    
+
+        const confirmed = confirm(
+            "Permanently delete this support conversation and all its messages?"
+        );
+
+        if (!confirmed) return;
+
+        deleteButton.disabled = true;
+
+        try {
+
+            const response = await fetch(
+                "/admin/support/" + selectedId + "/delete",
+                {
+                    method: "POST"
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Could not delete conversation.");
+            }
+
+            selectedId = null;
+            selectedStatus = null;
+
+            heading.hidden = true;
+            form.hidden = true;
+
+            messagesBox.replaceChildren();
+
+            addText(
+                messagesBox,
+                "div",
+                "support-empty-panel",
+                "Conversation deleted. Select another conversation."
+            );
+
+            await loadConversations();
+
+        } catch (error) {
+
+            alert(error.message);
+
+        } finally {
+
+            deleteButton.disabled = false;
+
+        }
+
+        });
+
+    setInterval(function () {
+
+        loadConversations();
+
+        if (selectedId !== null) {
+            loadConversationMessages();
+        }
+
+    }, 3000);
+
+})();
+</script>
+
+{% endblock %}

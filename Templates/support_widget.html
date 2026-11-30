@@ -1,0 +1,703 @@
+
+<div id="student-support-widget">
+
+    <button id="support-toggle" type="button">
+        ✉ Contact Support
+    </button>
+
+    <section id="support-window" class="support-window" hidden>
+
+        <header class="support-header">
+            <div>
+                <h3 id="support-title">CampusFix Support</h3>
+                <span id="support-status">Your support history</span>
+            </div>
+            <button id="support-close" type="button">×</button>
+        </header>
+
+        <div id="support-history" class="support-history">
+
+            <button id="support-new" type="button">
+                + New Conversation
+            </button>
+
+            <div id="support-conversation-list">
+                <p class="support-empty">Loading history...</p>
+            </div>
+
+        </div>
+
+        <div id="support-chat" hidden>
+
+            <div class="support-chat-toolbar">
+                <button id="support-back" type="button">
+                    ← History
+                </button>
+                <span id="support-chat-status"></span>
+            </div>
+
+            <div id="support-messages" class="support-messages">
+                <p class="support-empty">Loading messages...</p>
+            </div>
+
+            <div id="support-closed" class="support-closed" hidden>
+                This conversation has been resolved. You can still read it,
+                but you cannot send further messages.
+            </div>
+
+            <form id="support-form" class="support-form">
+                <input
+                    type="text"
+                    id="support-input"
+                    placeholder="Write a message..."
+                    maxlength="2000"
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit" id="support-send">Send</button>
+            </form>
+
+        </div>
+
+    </section>
+
+</div>
+
+<style>
+    #student-support-widget {
+        position: fixed;
+        right: 25px;
+        bottom: 25px;
+        z-index: 9999;
+        font-family: inherit;
+    }
+
+    #support-toggle {
+        background: #315efb;
+        color: white;
+        border: none;
+        border-radius: 30px;
+        padding: 15px 22px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 5px 20px rgba(49, 94, 251, 0.3);
+    }
+
+    #support-toggle:hover {
+        background: #244bd1;
+    }
+
+    .support-window {
+        position: absolute;
+        right: 0;
+        bottom: 70px;
+        width: 370px;
+        height: 510px;
+        max-height: calc(100vh - 120px);
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 8px 35px rgba(0,0,0,0.18);
+        border: 1px solid #e5eaf2;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .support-window[hidden],
+    #support-history[hidden],
+    #support-chat[hidden],
+    .support-closed[hidden] {
+        display: none;
+    }
+
+    .support-header {
+        background: #172b55;
+        color: white;
+        padding: 17px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .support-header h3 {
+        margin: 0 0 5px;
+        font-size: 16px;
+    }
+
+    .support-header span {
+        color: #cbd8f5;
+        font-size: 12px;
+    }
+
+    #support-close {
+        border: none;
+        background: transparent;
+        color: white;
+        font-size: 26px;
+        cursor: pointer;
+    }
+
+    .support-history {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        padding: 13px;
+        background: #f7f9fc;
+    }
+
+    #support-new {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 12px;
+        border: none;
+        border-radius: 9px;
+        background: #315efb;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .support-conversation-item {
+        width: 100%;
+        display: block;
+        text-align: left;
+        background: white;
+        border: 1px solid #e5eaf2;
+        border-radius: 9px;
+        padding: 12px;
+        margin-bottom: 9px;
+        cursor: pointer;
+    }
+
+    .support-conversation-item:hover {
+        border-color: #315efb;
+        background: #f0f4ff;
+    }
+
+    .support-conversation-item strong {
+        display: block;
+        color: #172033;
+        margin-bottom: 5px;
+        font-size: 13px;
+    }
+
+    .support-conversation-item small {
+        display: block;
+        color: #64748b;
+        margin-top: 5px;
+        font-size: 11px;
+    }
+
+    .support-preview {
+        color: #64748b;
+        font-size: 12px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .support-unread {
+        display: inline-block;
+        background: #315efb;
+        color: white;
+        border-radius: 20px;
+        padding: 3px 8px;
+        margin-top: 7px;
+        font-size: 10px;
+    }
+
+    #support-chat {
+        flex: 1;
+        min-height: 0;
+        flex-direction: column;
+    }
+
+    .support-chat-toolbar {
+        padding: 10px 13px;
+        border-bottom: 1px solid #e5eaf2;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+        color: #64748b;
+    }
+
+    #support-back {
+        background: transparent;
+        border: none;
+        color: #315efb;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .support-messages {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        background: #f7f9fc;
+    }
+
+    .support-message {
+        max-width: 85%;
+        padding: 11px 13px;
+        border-radius: 12px;
+        font-size: 13px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .support-message.student {
+        align-self: flex-end;
+        background: #315efb;
+        color: white;
+    }
+
+    .support-message.admin {
+        align-self: flex-start;
+        background: white;
+        color: #172033;
+        border: 1px solid #e5eaf2;
+    }
+
+    .support-message small {
+        display: block;
+        margin-top: 5px;
+        font-size: 10px;
+        opacity: 0.7;
+    }
+
+    .support-empty {
+        color: #64748b;
+        font-size: 13px;
+        text-align: center;
+        margin: auto;
+    }
+
+    .support-form {
+        display: flex;
+        gap: 8px;
+        padding: 12px;
+        border-top: 1px solid #e5eaf2;
+        background: white;
+    }
+
+    .support-form input {
+        min-width: 0;
+        flex: 1;
+        border: 1px solid #dbe2ed;
+        border-radius: 20px;
+        padding: 11px 13px;
+        outline: none;
+        font-size: 13px;
+    }
+
+    .support-form button {
+        background: #315efb;
+        color: white;
+        border: none;
+        border-radius: 20px;
+        padding: 0 16px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .support-form button:disabled,
+    .support-form input:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .support-closed {
+        padding: 12px;
+        background: #fff7e8;
+        color: #875b12;
+        font-size: 12px;
+        text-align: center;
+    }
+
+    @media (max-width: 450px) {
+        #student-support-widget {
+            right: 12px;
+            bottom: 12px;
+        }
+
+        .support-window {
+            position: fixed;
+            right: 10px;
+            bottom: 75px;
+            width: calc(100vw - 20px);
+            height: min(510px, calc(100vh - 100px));
+        }
+    }
+</style>
+
+<script>
+(function () {
+
+    const toggle = document.getElementById("support-toggle");
+    const windowBox = document.getElementById("support-window");
+    const closeButton = document.getElementById("support-close");
+
+    const historyBox = document.getElementById("support-history");
+    const conversationList = document.getElementById("support-conversation-list");
+    const newButton = document.getElementById("support-new");
+
+    const chatBox = document.getElementById("support-chat");
+    const backButton = document.getElementById("support-back");
+    const chatStatus = document.getElementById("support-chat-status");
+
+    const messagesBox = document.getElementById("support-messages");
+    const form = document.getElementById("support-form");
+    const input = document.getElementById("support-input");
+    const sendButton = document.getElementById("support-send");
+
+    const statusText = document.getElementById("support-status");
+    const closedNotice = document.getElementById("support-closed");
+
+    if (!toggle || !windowBox) return;
+
+    let selectedId = null;
+    let conversationStatus = null;
+    let conversations = [];
+    let polling = null;
+    let loading = false;
+    let creating = false;
+
+    function formatTime(value) {
+        if (!value) return "";
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) return "";
+
+        return date.toLocaleString([], {
+            dateStyle: "short",
+            timeStyle: "short"
+        });
+    }
+
+    function addText(parent, tag, className, value) {
+        const element = document.createElement(tag);
+
+        if (className) {
+            element.className = className;
+        }
+
+        element.textContent = value || "";
+        parent.appendChild(element);
+
+        return element;
+    }
+
+    async function loadHistory() {
+
+        try {
+            const response = await fetch(
+                "{{ url_for('student_support_conversations') }}"
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Could not load history.");
+            }
+
+            conversations = data.conversations;
+            conversationList.replaceChildren();
+
+            if (!conversations.length) {
+                addText(
+                    conversationList,
+                    "p",
+                    "support-empty",
+                    "You haven't started any support conversations yet."
+                );
+                return;
+            }
+
+            conversations.forEach(function (conversation) {
+
+                const button = document.createElement("button");
+
+                button.type = "button";
+                button.className = "support-conversation-item";
+
+                addText(
+                    button,
+                    "strong",
+                    "",
+                    "Conversation #" + conversation.conversation_id
+                );
+
+                addText(
+                    button,
+                    "div",
+                    "support-preview",
+                    conversation.last_message || "No messages yet"
+                );
+
+                addText(
+                    button,
+                    "small",
+                    "",
+                    conversation.status + " · " + formatTime(conversation.updated_at)
+                );
+
+                if (Number(conversation.unread_count) > 0) {
+                    addText(
+                        button,
+                        "span",
+                        "support-unread",
+                        conversation.unread_count + " unread"
+                    );
+                }
+
+                button.addEventListener("click", function () {
+                    openConversation(conversation.conversation_id);
+                });
+
+                conversationList.appendChild(button);
+
+            });
+
+        } catch (error) {
+            conversationList.textContent = error.message;
+        }
+    }
+
+    function updateStatus(status) {
+
+        conversationStatus = status;
+
+        statusText.textContent =
+            status === "Open" ? "Your support history" : "Your support history";
+
+        chatStatus.textContent =
+            status === "Open" ? "Open" : "Resolved";
+
+        const isClosed = status === "Resolved";
+
+        input.disabled = isClosed;
+        sendButton.disabled = isClosed;
+        closedNotice.hidden = !isClosed;
+        form.hidden = isClosed;
+    }
+
+    function renderMessages(messages) {
+
+        messagesBox.replaceChildren();
+
+        if (!messages.length) {
+            addText(
+                messagesBox,
+                "p",
+                "support-empty",
+                "Welcome to CampusFix Support. Send us a message and our team will get back to you."
+            );
+            return;
+        }
+
+        messages.forEach(function (message) {
+
+            const bubble = document.createElement("div");
+
+            bubble.className =
+                "support-message " +
+                (message.sender_role === "student" ? "student" : "admin");
+
+            addText(bubble, "div", "", message.message);
+            addText(bubble, "small", "", formatTime(message.created_at));
+
+            messagesBox.appendChild(bubble);
+
+        });
+
+        messagesBox.scrollTop = messagesBox.scrollHeight;
+    }
+
+    async function loadMessages() {
+
+        if (selectedId === null || loading) return;
+
+        loading = true;
+
+        const requestedId = selectedId;
+
+        try {
+            const response = await fetch(
+                "/support/conversations/" + requestedId + "/messages"
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Could not load messages.");
+            }
+
+            if (selectedId !== requestedId) return;
+
+            updateStatus(data.status);
+            renderMessages(data.messages);
+
+        } catch (error) {
+            if (selectedId === requestedId) {
+                messagesBox.textContent = error.message;
+            }
+        } finally {
+            loading = false;
+        }
+    }
+
+    async function openConversation(id) {
+
+        selectedId = id;
+
+        historyBox.hidden = true;
+        chatBox.hidden = false;
+        chatBox.style.display = "flex";
+
+        messagesBox.textContent = "Loading messages...";
+
+        await loadMessages();
+        await loadHistory();
+    }
+
+    async function createConversation() {
+
+        if (creating) return;
+
+        creating = true;
+        newButton.disabled = true;
+
+        try {
+            const response = await fetch(
+                "{{ url_for('create_support_conversation') }}",
+                {
+                    method: "POST"
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Could not create conversation.");
+            }
+
+            await loadHistory();
+            await openConversation(data.conversation_id);
+
+            input.focus();
+
+        } catch (error) {
+            alert(error.message);
+        } finally {
+            creating = false;
+            newButton.disabled = false;
+        }
+    }
+
+    toggle.addEventListener("click", async function () {
+
+        windowBox.hidden = !windowBox.hidden;
+
+        if (!windowBox.hidden) {
+            historyBox.hidden = false;
+            chatBox.hidden = true;
+            chatBox.style.display = "none";
+
+            selectedId = null;
+
+            await loadHistory();
+
+            if (!polling) {
+                polling = setInterval(async function () {
+
+                    if (windowBox.hidden) return;
+
+                    if (selectedId === null) {
+                        await loadHistory();
+                    } else {
+                        await loadMessages();
+                        await loadHistory();
+                    }
+
+                }, 3000);
+            }
+        }
+    });
+
+    closeButton.addEventListener("click", function () {
+
+        windowBox.hidden = true;
+
+        if (polling) {
+            clearInterval(polling);
+            polling = null;
+        }
+
+    });
+
+    newButton.addEventListener("click", createConversation);
+
+    backButton.addEventListener("click", async function () {
+
+        selectedId = null;
+        conversationStatus = null;
+
+        chatBox.hidden = true;
+        chatBox.style.display = "none";
+        historyBox.hidden = false;
+
+        await loadHistory();
+    });
+
+    form.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const message = input.value.trim();
+
+        if (!message || selectedId === null || conversationStatus !== "Open") {
+            return;
+        }
+
+        sendButton.disabled = true;
+
+        try {
+            const response = await fetch(
+                "/support/conversations/" + selectedId + "/messages",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ message: message })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Message could not be sent.");
+            }
+
+            input.value = "";
+
+            await loadMessages();
+            await loadHistory();
+
+        } catch (error) {
+            alert(error.message);
+        } finally {
+            sendButton.disabled = conversationStatus !== "Open";
+        }
+
+    });
+
+})();
+</script>

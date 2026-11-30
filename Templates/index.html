@@ -1,0 +1,65 @@
+
+{% extends "base.html" %}
+
+{% block title %}CampusFix | Home{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <span class="eyebrow">Campus Issue Management System</span>
+
+    <h1>
+        Your campus. Your voice.
+        <span>Report issues, make a difference.</span>
+    </h1>
+
+    <p>
+        CampusFix makes reporting and tracking campus problems
+        simple. Report damaged equipment, electrical issues,
+        Wi-Fi problems, water leaks and other campus concerns.
+    </p>
+
+    <div class="actions">
+
+        <a href="/submit" class="button">
+            Submit a Complaint
+        </a>
+
+        <a href="/my-complaints" class="button secondary">
+            Track Your Complaints
+        </a>
+
+    </div>
+
+</section>
+
+<section class="features">
+
+    <div class="panel">
+        <h3>Easy Reporting</h3>
+        <p>
+            Report campus problems with descriptions,
+            locations and photographs.
+        </p>
+    </div>
+
+    <div class="panel">
+        <h3>Priority Management</h3>
+        <p>
+            Complaints are prioritised based on severity,
+            waiting time and the number of affected students.
+        </p>
+    </div>
+
+    <div class="panel">
+        <h3>Track Progress</h3>
+        <p>
+            Follow your complaints as administrators
+            work towards resolving them.
+        </p>
+    </div>
+
+</section>
+
+{% endblock %}

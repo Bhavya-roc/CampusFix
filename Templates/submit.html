@@ -1,0 +1,201 @@
+
+{% extends "base.html" %}
+
+{% block title %}Submit Complaint | CampusFix{% endblock %}
+
+{% block content %}
+
+<div class="form-panel">
+
+    <span class="eyebrow">Student Portal</span>
+
+    <h1>Submit a Complaint</h1>
+
+    <p class="muted">
+        Provide details about the issue.
+    </p>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <div class="two-col">
+
+
+        </div>
+
+        <div class="two-col">
+
+            <label>
+                Category
+
+                <select name="category" required>
+
+                    <option value="">Choose Category</option>
+                    <option>Electrical</option>
+                    <option>Plumbing</option>
+                    <option>Wi-Fi</option>
+                    <option>Cleaning</option>
+                    <option>Equipment</option>
+                    <option>Other</option>
+
+                </select>
+
+            </label>
+
+            <label>
+                Severity
+
+                <select name="severity" required>
+
+                    <option value="1">1 - Low</option>
+                    <option value="2">2 - Minor</option>
+                    <option value="3" selected>3 - Moderate</option>
+                    <option value="4">4 - High</option>
+                    <option value="5">5 - Critical</option>
+
+                </select>
+
+            </label>
+
+        </div>
+
+        <label>
+            Campus Location
+
+            <input
+                name="location"
+                placeholder="Building, floor, room or area"
+                required
+            >
+        </label>
+
+        <label>
+            Issue Description
+
+            <textarea
+                name="description"
+                rows="5"
+                required
+            ></textarea>
+
+        </label>
+
+        
+        <label>
+            Upload Photographs (Optional)
+
+            <input
+                type="file"
+                name="photo"
+                id="photoInput"
+                accept=".jpg,.jpeg,.png,.gif"
+                multiple
+            >
+        </label>
+
+        <div id="imagePreviews" class="preview-container"></div>
+
+        <label>
+            Upload Videos (Optional)
+
+            <input
+                type="file"
+                name="video"
+                id="videoInput"
+                accept=".mp4,.mov,.webm"
+                multiple
+            >
+        </label>
+
+        <div id="videoPreviews" class="preview-container"></div>
+
+        <p class="hint">
+            Images: 5 MB each. Videos: 100 MB each.
+            Maximum combined upload: 100 MB.
+        </p>
+
+        <script>
+            const photoInput = document.getElementById("photoInput");
+            const videoInput = document.getElementById("videoInput");
+
+            const imagePreviews = document.getElementById("imagePreviews");
+            const videoPreviews = document.getElementById("videoPreviews");
+
+            function showPreviews(input, container, type) {
+
+                container.innerHTML = "";
+
+                const files = Array.from(input.files);
+
+                files.forEach(function(file) {
+
+                    const preview = document.createElement("div");
+                    preview.className = "preview-item";
+
+                    const url = URL.createObjectURL(file);
+
+                    if (type === "image") {
+
+                        const img = document.createElement("img");
+
+                        img.src = url;
+                        img.className = "preview-media";
+
+                        preview.appendChild(img);
+
+                    } else {
+
+                        const video = document.createElement("video");
+
+                        video.src = url;
+                        video.controls = true;
+                        video.className = "preview-media";
+
+                        preview.appendChild(video);
+
+                    }
+
+                    const filename = document.createElement("p");
+
+                    filename.textContent = file.name;
+                    filename.className = "preview-name";
+
+                    preview.appendChild(filename);
+
+                    container.appendChild(preview);
+
+                });
+
+            }
+
+            photoInput.addEventListener("change", function() {
+                showPreviews(photoInput, imagePreviews, "image");
+            });
+
+            videoInput.addEventListener("change", function() {
+                showPreviews(videoInput, videoPreviews, "video");
+            });
+        </script>
+
+
+        <p class="hint">
+            Photographs: JPG, JPEG, PNG or GIF.
+            <br>
+            Videos: MP4, MOV or WEBM.
+            <br>
+            Maximum video size: 100 MB.
+        </p>
+
+        <p class="hint">
+            Supported formats: JPG, JPEG, PNG and GIF.
+            Maximum size: 10 MB.
+        </p>
+
+        <button class="button" type="submit">
+            Submit Complaint
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

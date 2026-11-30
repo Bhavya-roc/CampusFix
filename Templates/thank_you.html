@@ -1,0 +1,47 @@
+
+{% extends "base.html" %}
+
+{% block title %}Thank You | CampusFix{% endblock %}
+
+{% block content %}
+
+<div class="form-panel" style="text-align:center; margin-top:50px;">
+
+    <div style="font-size:55px; margin-bottom:15px;">
+        ✓
+    </div>
+
+    <span class="eyebrow">Submission Successful</span>
+
+    <h1>Thank You, {{ student_name }}!</h1>
+
+    <p class="muted" style="font-size:15px; line-height:1.7;">
+        Thank you for taking the time to report this issue.
+        Your complaint has been recorded successfully.
+        Your feedback helps us make our campus a better place.
+    </p>
+
+    <div class="notice" style="margin-top:25px;">
+        Your Complaint ID:
+        <strong>#{{ complaint_id }}</strong>
+    </div>
+
+    <p style="margin-top:25px; font-weight:bold;">
+        What would you like to do next?
+    </p>
+
+    <div class="actions" style="justify-content:center;">
+
+        <a href="{{ url_for('submit_complaint') }}" class="button secondary">
+            Submit Another Complaint
+        </a>
+
+        <a href="{{ url_for('my_complaints') }}?student_id={{ student_id|urlencode }}" class="button">
+            View My Complaints
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

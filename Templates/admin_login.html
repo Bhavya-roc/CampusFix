@@ -1,0 +1,42 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Login | CampusFix{% endblock %}
+
+{% block content %}
+
+<div class="form-panel narrow">
+
+    <span class="eyebrow">Administrator Access</span>
+
+    <h1>Admin Login</h1>
+
+    <form method="POST">
+
+        <label>
+            Username
+            <input name="username" required>
+        </label>
+
+        <label>
+            Password
+            <input type="password" name="password" required>
+        </label>
+
+        <button class="button" type="submit">
+            Login
+        </button>
+
+    </form>
+
+    <p class="hint">
+        Demo username: admin
+    </p>
+
+    <p class="hint">
+        Demo password: campusfix123
+    </p>
+
+</div>
+
+{% endblock %}
