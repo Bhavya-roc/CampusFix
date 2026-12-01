@@ -11,3 +11,13 @@ you must also require to generate your own flask key which can be done by pastin
 python -c "import secrets; print(secrets.token_hex(32))"
 
 once this has been run, please copy the code received and enter it in the env file as well
+
+
+
+if opening on a new computer, ensure you have a local MySQL server set up
+when starting on a new computer PLEASE run this in your terminal before launching app.py
+
+python -m pip install -r requirements.txt
+
+after that please run setup_database.py to automatically create the database tables 
+required for the project to work.
